@@ -1,5 +1,5 @@
-import { AppHeader } from './components/AppHeader'
-import { GrantsSearchPage } from './pages/GrantsSearchPage'
+import { AppHeader } from './components/AppHeader/AppHeader'
+import { GrantsSearchPage } from './pages/GrantsSearchPage/GrantsSearchPage'
 
 export function App() {
   return (

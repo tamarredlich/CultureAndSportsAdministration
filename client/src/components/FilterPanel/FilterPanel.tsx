@@ -4,10 +4,10 @@ import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import type { FormEvent } from 'react'
-import { DOMAIN_LABELS, FILTER_FIELD_LABELS, ORGANIZATION_TYPE_LABELS, STATUS_LABELS, SUPPORT_YEARS } from '../constants/labels'
-import { DOMAINS, ORGANIZATION_TYPES, REQUEST_STATUSES, type GrantSearchFilters } from '../types/grants'
+import { DOMAIN_LABELS, FILTER_FIELD_LABELS, ORGANIZATION_TYPE_LABELS, STATUS_LABELS, SUPPORT_YEARS } from '../../constants/labels'
+import { DOMAINS, ORGANIZATION_TYPES, REQUEST_STATUSES, type GrantSearchFilters } from '../../types/grants'
 import { FilterSelect } from './FilterSelect'
-import { SectionCard } from './SectionCard'
+import { SectionCard } from '../SectionCard/SectionCard'
 
 interface FilterPanelProps {
   filters: GrantSearchFilters

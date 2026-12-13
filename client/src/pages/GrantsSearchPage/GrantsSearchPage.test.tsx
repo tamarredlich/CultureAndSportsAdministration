@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { approvedNonProfitsQuery, approvedSportsGrant, rejectedMuseumGrant } from '../test/fixtures'
-import { renderWithProviders, stubFetch } from '../test/renderWithProviders'
+import { approvedNonProfitsQuery, approvedSportsGrant, rejectedMuseumGrant } from '../../test/fixtures'
+import { renderWithProviders, stubFetch } from '../../test/renderWithProviders'
 import { GrantsSearchPage } from './GrantsSearchPage'
 
 function stubServer() {

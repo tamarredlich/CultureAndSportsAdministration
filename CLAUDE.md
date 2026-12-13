@@ -12,13 +12,13 @@ Interview project: an internal web app for searching grant requests, with struct
 - `client/`: React + TypeScript (Vite), Hebrew RTL UI
 
 ## Commands
-- `/implement <request>`: general command for any code change. It presents a task list, waits for approval, then implements and verifies.
+- `/implement-code <request>`: general command for any code change. It presents a task list, waits for approval, then implements and verifies.
 - `/implement-server [phase]`: builds the server from the PRD (phases: scaffold, application, infrastructure, api, tests, verify, all)
 - `/implement-client [phase]`: builds the React client from the PRD against the API contract (phases: scaffold, foundation, features, tests, verify, all)
 - Server: `dotnet build server/GrantsManagement.slnx` · `dotnet test server/GrantsManagement.slnx` · `dotnet run --project server/src/GrantsManagement.Api` (http://localhost:5080)
 
 ## Conventions
-- **Plan before code:** every implementation starts with a numbered task list and waits for explicit approval before any file is changed (see `/implement`).
+- **Plan before code:** every implementation starts with a numbered task list and waits for explicit approval before any file is changed (see `/implement-code`).
 - Server code follows the `dotnet-3layer-multiproject` skill (layer boundaries, DI, logging, error handling).
 - Client code follows the `react-typescript` and `mui-material-ui` skills (hooks for logic, strict types, theme tokens, RTL, accessibility).
 - Enums use English names in code and API; Hebrew display labels live only in the client.

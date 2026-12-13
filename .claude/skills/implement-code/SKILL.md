@@ -1,10 +1,10 @@
 ---
-name: implement
+name: implement-code
 description: >
   General implementation command for any code change in this project (server or
   client). Analyzes the request, presents a numbered task list for approval, and
   only after explicit approval implements the tasks and verifies them.
-  Run as /implement <what to implement>.
+  Run as /implement-code <what to implement>.
 argument-hint: "<feature, fix or change to implement>"
 disable-model-invocation: true
 ---

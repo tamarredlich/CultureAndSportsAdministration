@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { approvedSportsGrant, rejectedMuseumGrant } from '../test/fixtures'
-import { renderWithTheme } from '../test/renderWithProviders'
+import { approvedSportsGrant, rejectedMuseumGrant } from '../../test/fixtures'
+import { renderWithTheme } from '../../test/renderWithProviders'
 import { GrantResultsTable } from './GrantResultsTable'
 
 describe('GrantResultsTable', () => {

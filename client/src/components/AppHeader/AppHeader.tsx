@@ -4,8 +4,8 @@ import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
-import logo from '../assets/logo.png'
-import { BRAND_STRIPE_COLORS } from '../theme/theme'
+import logo from '../../assets/logo.png'
+import { BRAND_STRIPE_COLORS } from '../../theme/theme'
 
 const BRAND_STRIPE_GRADIENT = `linear-gradient(to left, ${BRAND_STRIPE_COLORS.join(', ')})`
 

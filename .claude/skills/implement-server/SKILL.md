@@ -20,7 +20,7 @@ Build the backend described in `docs/product_requirements_document_prd.md`.
 2. Load and follow the `dotnet-3layer-multiproject` skill (including its `logging-and-errors.md`). Every phase must satisfy its rules and its checklist.
 3. Use [api-contract.md](api-contract.md) as the exact HTTP contract. The React client will be built against it, so do not change routes or shapes without updating that file.
 4. Inspect `server/` first. If a phase's output already exists, continue from what is there instead of recreating it.
-5. **Plan and approve each phase:** before writing any code for a phase, follow the plan → approve flow of the `implement` skill (`.claude/skills/implement/SKILL.md`, steps 2–5). Present that phase's task list, stop until the user approves, then implement and verify it. Ask for approval again before starting the next phase.
+5. **Plan and approve each phase:** before writing any code for a phase, follow the plan → approve flow of the `implement-code` skill (`.claude/skills/implement-code/SKILL.md`, steps 2–5). Present that phase's task list, stop until the user approves, then implement and verify it. Ask for approval again before starting the next phase.
 
 ## Fixed decisions
 - **ServiceName:** `GrantsManagement`. **Target framework:** `net10.0`.

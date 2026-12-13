@@ -2,8 +2,8 @@ import TuneIcon from '@mui/icons-material/Tune'
 import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { describeFilters } from '../constants/labels'
-import type { GrantSearchFilters } from '../types/grants'
+import { describeFilters } from '../../constants/labels'
+import type { GrantSearchFilters } from '../../types/grants'
 
 interface ParsedFiltersChipsProps {
   filters: GrantSearchFilters

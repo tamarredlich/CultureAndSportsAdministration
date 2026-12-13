@@ -21,7 +21,7 @@ Build the frontend described in `docs/product_requirements_document_prd.md`.
 3. Use `.claude/skills/implement-server/api-contract.md` as the exact HTTP contract. Do not call endpoints or send shapes that are not in it.
 4. Look at the design references in `docs/`: `logo.jpg` (brand colors and header logo) and `Gemini_Generated_Image_*.jpeg` (layout mockup). If an image cannot be viewed, say so and follow the layout described below.
 5. Inspect `client/` first. If a phase's output already exists, continue from what is there instead of recreating it.
-6. **Plan and approve each phase:** before writing any code for a phase, follow the plan → approve flow of the `implement` skill (`.claude/skills/implement/SKILL.md`, steps 2–5). Present that phase's task list, stop until the user approves, then implement and verify it. Ask for approval again before starting the next phase.
+6. **Plan and approve each phase:** before writing any code for a phase, follow the plan → approve flow of the `implement-code` skill (`.claude/skills/implement-code/SKILL.md`, steps 2–5). Present that phase's task list, stop until the user approves, then implement and verify it. Ask for approval again before starting the next phase.
 
 ## Fixed decisions
 - **Stack:** Vite + React + TypeScript (`strict: true`), MUI (`@mui/material`, `@mui/icons-material`, Emotion). Use the versions npm installs; then follow that version's API.
@@ -58,19 +58,18 @@ client/
     ├── hooks/
     │   ├── useGrantSearch.ts    # slice selectors/actions + search queries
     │   └── useSavedQueries.ts   # saved-query queries/mutations
-    ├── components/
-    │   ├── AppHeader.tsx
-    │   ├── FilterPanel.tsx      # 4 selects + search / reset
-    │   ├── FilterSelect.tsx     # reusable labelled select with "הכל" option
-    │   ├── FreeTextSearch.tsx
-    │   ├── ParsedFiltersChips.tsx
-    │   ├── GrantResultsTable.tsx
-    │   ├── StatusChip.tsx
-    │   ├── SavedQueriesPanel.tsx
-    │   └── SaveQueryDialog.tsx
-    └── pages/GrantsSearchPage.tsx
+    ├── components/              # one folder per component: <Name>.tsx, <Name>.test.tsx
+    │   ├── AppHeader/
+    │   ├── SectionCard/         # shared outlined card with an optional heading
+    │   ├── FreeTextSearch/      # + ParsedFiltersChips.tsx (private)
+    │   ├── FilterPanel/         # 4 selects + search / reset; + FilterSelect.tsx (private, "הכל" option)
+    │   ├── GrantResultsTable/   # + StatusChip.tsx (private)
+    │   ├── SavedQueriesPanel/
+    │   └── SaveQueryDialog/
+    └── pages/
+        └── GrantsSearchPage/    # GrantsSearchPage.tsx, GrantsSearchPage.test.tsx
 ```
-Adjust names only if an existing file already covers the role.
+Adjust names only if an existing file already covers the role. Folder rules (private files, direct file imports, no `index.ts`) are in the `react-typescript` skill.
 
 ## Phases
 

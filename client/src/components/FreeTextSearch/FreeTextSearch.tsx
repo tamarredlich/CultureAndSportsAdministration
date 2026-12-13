@@ -5,9 +5,9 @@ import InputAdornment from '@mui/material/InputAdornment'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import { useState, type FormEvent } from 'react'
-import type { GrantSearchFilters } from '../types/grants'
+import type { GrantSearchFilters } from '../../types/grants'
 import { ParsedFiltersChips } from './ParsedFiltersChips'
-import { SectionCard } from './SectionCard'
+import { SectionCard } from '../SectionCard/SectionCard'
 
 interface FreeTextSearchProps {
   parsedFilters: GrantSearchFilters | null

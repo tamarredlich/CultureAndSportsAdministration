@@ -1,7 +1,7 @@
 import Chip from '@mui/material/Chip'
 import { alpha } from '@mui/material/styles'
-import { STATUS_LABELS } from '../constants/labels'
-import type { RequestStatus } from '../types/grants'
+import { STATUS_LABELS } from '../../constants/labels'
+import type { RequestStatus } from '../../types/grants'
 
 type StatusColor = 'info' | 'warning' | 'success' | 'error'
 

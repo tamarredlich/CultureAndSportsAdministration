@@ -7,9 +7,9 @@ import TableCell from '@mui/material/TableCell'
 import TableContainer from '@mui/material/TableContainer'
 import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
-import { DOMAIN_LABELS, ORGANIZATION_TYPE_LABELS } from '../constants/labels'
-import type { GrantRequest } from '../types/grants'
-import { SectionCard } from './SectionCard'
+import { DOMAIN_LABELS, ORGANIZATION_TYPE_LABELS } from '../../constants/labels'
+import type { GrantRequest } from '../../types/grants'
+import { SectionCard } from '../SectionCard/SectionCard'
 import { StatusChip } from './StatusChip'
 
 interface GrantResultsTableProps {

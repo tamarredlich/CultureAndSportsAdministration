@@ -24,6 +24,15 @@ You are an expert React and TypeScript engineer. Follow these rules strictly whe
   6. JSX return block
 - **Explicit naming.** Use intention-revealing names for components, functions and props (`onFilterChange`, `isLoading`, `StatusChip`), never generic ones (`handleClick`, `data2`, `Comp`).
 - One component per file; the file name matches the exported component (`GrantResultsTable.tsx`).
+- **One folder per component.** Every component (and page) lives in its own folder, named after the component, holding everything that belongs to it:
+  ```
+  src/components/GrantResultsTable/
+  ├── GrantResultsTable.tsx        # the component
+  └── GrantResultsTable.test.tsx   # its tests
+  ```
+  - Files used only by this component (a private subcomponent, local constants or helpers) go in the same folder; anything shared by several components moves to a shared location (`src/constants/`, `src/hooks/`, or its own component folder).
+  - No `index.ts` / barrel files. Import the component file directly: `import { GrantResultsTable } from '../components/GrantResultsTable/GrantResultsTable'`.
+  - Other folders import only the component named after the folder, never its private files.
 
 ## 2. TypeScript & Type Safety
 - **No `any`.** Type every prop, state variable, API response and event (`React.ChangeEvent<HTMLInputElement>`, `SelectChangeEvent<Domain>`). Use `unknown` plus narrowing where a type is truly unknown (e.g. caught errors).
@@ -45,6 +54,7 @@ You are an expert React and TypeScript engineer. Follow these rules strictly whe
 
 ## Checklist (before reporting done)
 - [ ] No `any`; every component has a typed props interface.
+- [ ] Every component is in its own folder together with its tests, with no `index.ts`, and is imported directly from its file.
 - [ ] Fetching/state logic is in hooks or `src/api/`, not in presentational components.
 - [ ] Loading, error and empty states are rendered for every async view.
 - [ ] Lists use stable ids as keys.

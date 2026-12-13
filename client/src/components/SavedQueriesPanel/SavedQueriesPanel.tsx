@@ -14,9 +14,9 @@ import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { describeFilters } from '../constants/labels'
-import type { SavedQuery } from '../types/grants'
-import { SectionCard } from './SectionCard'
+import { describeFilters } from '../../constants/labels'
+import type { SavedQuery } from '../../types/grants'
+import { SectionCard } from '../SectionCard/SectionCard'
 
 interface SavedQueriesPanelProps {
   savedQueries: SavedQuery[]

@@ -8,8 +8,8 @@ import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { useState, type FormEvent } from 'react'
-import { describeFilters } from '../constants/labels'
-import type { GrantSearchFilters } from '../types/grants'
+import { describeFilters } from '../../constants/labels'
+import type { GrantSearchFilters } from '../../types/grants'
 
 interface SaveQueryDialogProps {
   filters: GrantSearchFilters
