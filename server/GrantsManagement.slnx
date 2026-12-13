@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GrantsManagement.Api/GrantsManagement.Api.csproj" />
+    <Project Path="src/GrantsManagement.Application/GrantsManagement.Application.csproj" />
+    <Project Path="src/GrantsManagement.Infrastructure/GrantsManagement.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GrantsManagement.Tests/GrantsManagement.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:5080/api
+
+### Structured search (any subset of organizationType, domain, status, year)
+GET {{baseUrl}}/grant-requests?organizationType=NonProfit&status=Approved&year=2025
+
+### Free-text search
+POST {{baseUrl}}/grant-requests/natural-language-search
+Content-Type: application/json
+
+{ "query": "הצג בקשות שאושרו לעמותות בספורט ב-2025" }
+
+### List saved queries
+GET {{baseUrl}}/saved-queries
+
+### Create a saved query
+POST {{baseUrl}}/saved-queries
+Content-Type: application/json
+
+{ "name": "עמותות שאושרו 2025", "filters": { "organizationType": "NonProfit", "status": "Approved", "year": 2025 } }
+
+### Delete a saved query
+DELETE {{baseUrl}}/saved-queries/1
