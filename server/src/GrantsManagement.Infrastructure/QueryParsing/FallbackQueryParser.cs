@@ -27,7 +27,9 @@ internal sealed class FallbackQueryParser : IQueryParser
         {
             return await _primary.ParseAsync(text, cancellationToken);
         }
-        catch (Exception exception) when (exception is not OperationCanceledException)
+        // Checks the caller's token rather than the exception type: an HTTP timeout also throws
+        // an OperationCanceledException, and it should fall back like any other failure.
+        catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
         {
             _logger.LogWarning(
                 exception,
