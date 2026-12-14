@@ -27,14 +27,10 @@ public sealed class SavedQueryService : ISavedQueryService
     public async Task<SavedQuery> CreateAsync(string name, GrantSearchFilters filters, CancellationToken cancellationToken = default)
     {
         var trimmedName = name.Trim();
-        if (await _savedQueryRepository.NameExistsAsync(trimmedName, cancellationToken))
-        {
-            throw new ConflictException($"A saved query named '{trimmedName}' already exists.");
-        }
-
-        var savedQuery = await _savedQueryRepository.AddAsync(
+        var savedQuery = await _savedQueryRepository.TryAddAsync(
             new SavedQuery { Name = trimmedName, Filters = filters, CreatedAt = _timeProvider.GetUtcNow() },
-            cancellationToken);
+            cancellationToken)
+            ?? throw new ConflictException($"A saved query named '{trimmedName}' already exists.");
 
         _logger.LogInformation("Saved query {SavedQueryId} created with name {Name}", savedQuery.Id, savedQuery.Name);
         return savedQuery;
